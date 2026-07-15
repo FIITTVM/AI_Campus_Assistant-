@@ -1,0 +1,14 @@
+@"
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite3
+/media
+db.sqlite3
+.env
+.vscode/
+.idea/
+"@ | Out-File -Encoding utf8 .gitignore
