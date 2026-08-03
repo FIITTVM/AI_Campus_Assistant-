@@ -33,6 +33,35 @@ def extract_text_from_pdf(file_path):
         page_text = page.extract_text()
         if page_text:
             text += page_text + "\n"
+
+    junk_phrases = [
+        "918695577650",
+        "Together we can | Together we will",
+        "F I I T",
+        "MostPromising Training&Placement Institute",
+        "Most Promising Training&Placement Institute",
+        "ForEnquiry and Admission",
+        "ForEnquiry&Admission",
+        "A V ADI |AMBA TTUR",
+        "Avadi •Ambattur",
+        "IYY APP ANTHANGAL",
+        "Iyyappanthangal",
+        "T AMBARAM KELAMBAKKAM",
+        "Tambaram Kelambakkam",
+        "CH E N G A L P A T T U",
+        "Chengalpattu",
+        "TIRUV ANNAMALAI",
+        "Tiruvannamalai",
+        "VELLORE",
+        "Vellore",
+        "REDHILLS",
+        "www.fiit.co.in",
+        "FIITFORMACIONPVTLTD",
+        "Empoweri",
+    ]
+    for phrase in junk_phrases:
+        text = text.replace(phrase, "")
+
     return text
 
 

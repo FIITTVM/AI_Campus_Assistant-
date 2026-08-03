@@ -56,7 +56,9 @@ export default function Chat() {
             <div key={i} style={msg.sender === 'user' ? styles.userRow : styles.botRow}>
               {msg.sender === 'bot' && <BotAvatar />}
               <div style={msg.sender === 'user' ? styles.userBubble : styles.botBubble}>
-                <p style={{ margin: 0 }}>{msg.text}</p>
+                {msg.text.split('\n').map((line, idx) => (
+                  line.trim() ? <p key={idx} style={styles.line}>{line}</p> : null
+                ))}
                 {msg.sources && msg.sources.length > 0 && (
                   <p style={styles.sourceText}>
                     📄 Source: {msg.sources.join(', ')}
@@ -105,7 +107,8 @@ const styles = {
   avatar: { width: 32, height: 32, borderRadius: '50%', background: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginRight: 8 },
   userBubble: { background: '#4f46e5', color: 'white', padding: '10px 16px', borderRadius: '16px 16px 4px 16px', maxWidth: '75%' },
   botBubble: { background: 'white', color: '#222', padding: '10px 16px', borderRadius: '16px 16px 16px 4px', maxWidth: '75%', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' },
-  sourceText: { fontSize: '12px', color: '#666', marginTop: '6px', marginBottom: 0 },
+  line: { margin: '4px 0' },
+  sourceText: { fontSize: '12px', color: '#666', marginTop: '8px', marginBottom: 0 },
   inputArea: { display: 'flex', gap: '10px', paddingTop: '10px', borderTop: '1px solid #ddd' },
   input: { flex: 1, padding: '12px', borderRadius: '24px', border: '1px solid #ccc', outline: 'none', fontSize: '15px' },
   sendBtn: { padding: '12px 24px', borderRadius: '24px', border: 'none', background: '#4f46e5', color: 'white', fontWeight: 'bold', cursor: 'pointer' },
